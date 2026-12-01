@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ben Thai — C++ port — bounded differential IK / retargeting · Technical report</title>
 <meta name="description" content="Technical report: C++ port — bounded differential IK / retargeting.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='3' y='3' width='5' height='5' fill='%23fff'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.v3.css">
 <style>
 .report{position:relative;z-index:1;max-width:980px;margin:0 auto;
   padding:190px 32px 96px;color:var(--paper)}
@@ -55,6 +58,7 @@
 <nav class="nav" aria-label="Primary">
   <div class="nav__left">
     <a class="nav__back" href="../">← All projects</a>
+    <a class="nav__back" href="../about/">About</a>
     <span class="nav__sep"></span>
     <a class="nav__brand" href="index.html">
       <svg class="nav__mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="10" y="0" width="4" height="4"/><rect x="10" y="6" width="10" height="8"/><rect x="0" y="10" width="8" height="6"/></svg>
@@ -70,11 +74,12 @@
 </nav>
 <div class="nav__menu" id="navmenu">
   <a href="../">← All projects</a>
+  <a href="../about/">About</a>
   <a href="index.html">Reports index</a>
   <a href="../motion-retargeting/">Project page</a>
 </div>
 <main class="report">
-  <p class="report__kicker">Technical report · 05 / 05</p>
+  <p class="report__kicker">Technical report · 06 / 06</p>
   <h1>C++ port — bounded differential IK / retargeting</h1>
   <article class="report__body">
 <p>A dependency-free C++17 port of the core algorithm from
@@ -110,19 +115,6 @@ Meituan), not as a replacement for the Python pipeline.</p>
 </table>
 <p>The three Python unit tests in <code>tests/test_ik.py</code> (reachable target, joint
 limits, yaw task) are ported one-for-one in <code>tests/test_retarget_ik.cpp</code>.</p>
-<h2>Honest scope</h2>
-<ul>
-<li><strong>Not a Pinocchio port.</strong> The chain FK covers only what the residual uses
-  (frame positions/rotations). It does not parse the G1 URDF or load meshes.
-  The unit-test two-link chain is the same URDF used by the Python tests.</li>
-<li><strong>Solver difference.</strong> Python calls scipy <code>least_squares(method="trf")</code> with
-  finite-difference Jacobians. This port uses the same residual and bounds with
-  a damped least-squares (Levenberg–Marquardt) loop and box projection. Same
-  bounded differential-IK formulation; not bit-identical to scipy TRF.</li>
-<li><strong>No BVH parser.</strong> BVH parsing stays in Python. This port starts at parsed
-  keypoint positions and optionally hip rotations.</li>
-<li>Kinematics only — no dynamics, balance, contact or torque limits.</li>
-</ul>
 <h2>Cross-check against the original Python solver</h2>
 <p><code>tests/crosscheck_python.py</code> runs the same two-link cases through the original
 scipy/Pinocchio implementation (requires the <code>motion-retargeting</code> conda env):</p>
@@ -191,14 +183,28 @@ ROS needed.</p>
 </code></pre>
   </article>
   <nav class="report__pager" aria-label="Reports">
-    <a href="04-robot-arm.html"><small>← Previous report</small>UR5e manipulation with MoveIt 2</a>
+    <a href="05-mobile-manipulation.html"><small>← Previous report</small>Mobile manipulation and learned grasping</a>
   </nav>
 </main>
 <footer class="index" id="index">
   <div class="index__inner">
     <div>
       <h2 class="index__word">Ben<br>Thai</h2>
-      <p class="index__tag">Robots that see, move and act. Seven builds, recorded end to end.</p>
+      <p class="index__tag">Robots that see, move and act. Eight builds, recorded end to end.</p>
+      <div class="index__bio">
+        <div>
+          <p class="bio__label">In brief</p>
+          <p class="bio__text">Robotics engineer by training, project manager by experience. I now work on application-first robotics — systems that solve a real problem, not demos that stop at the lab bench.</p>
+          <div class="bio__detail">
+          <span>Four years delivering oil &amp; gas projects</span>
+          <span>BASc Engineering Science (Robotics), University of Toronto</span>
+          <span>AI+x master's, Tsinghua SIGS</span>
+        </div>
+          <a class="bio__button" href="../about/">About me
+            <svg viewBox="0 0 12 13" fill="none" aria-hidden="true"><path d="M0.75 11.75L11.25 1.25M11.25 1.25H0.75M11.25 1.25V11.75" stroke-width="1.3"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
     <ol class="index__list">
       <li><a href="../motion-retargeting/"><span class="num">01</span> Motion retargeting</a></li>
@@ -208,6 +214,7 @@ ROS needed.</p>
       <li><a href="../imitation-learning/"><span class="num">05</span> Imitation learning</a></li>
       <li><a href="../depth-anchor/"><span class="num">06</span> Depth-anchored BA</a></li>
       <li><a href="../siu-jump/"><span class="num">07</span> SIU jump</a></li>
+      <li><a href="../mobile-manipulation/"><span class="num">08</span> Mobile manipulation + learned grasping</a></li>
     </ol>
   </div>
   <div class="index__foot">
@@ -216,6 +223,6 @@ ROS needed.</p>
     <span>Simulation and real hardware labelled throughout</span>
   </div>
 </footer>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.v3.js"></script>
 </body>
 </html>

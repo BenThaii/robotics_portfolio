@@ -12,8 +12,9 @@
 # from those assets (title/footer cards cut so the first frame is footage).
 set -euo pipefail
 
-SRC="$(cd "$HOME/ben_robotics/projects/humanoid-motion-retargeting/output" && pwd)"
+SRC="$(cd "$HOME/ben_robotics/projects/humanoid-motion-retargeting/output" 2>/dev/null && pwd || true)"
 SRC2="$(cd "$HOME/ben_robotics/projects/g1-physics-tracking/output" && pwd)"
+MM_SRC="$HOME/ben_robotics/experiments/place-v1-ui-demo-v12-20261129/demo_v12_ui.mp4"
 SITE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 A="$SITE/assets"
 mkdir -p "$A/video" "$A/poster" "$A/plots"
@@ -35,14 +36,18 @@ encode() { # encode <input mp4> <asset basename> <poster fraction>
   fi
 }
 
-# clip | poster fraction (same frame of the motion used for both stages)
-while read -r clip ss; do
-  [ -z "$clip" ] && continue
-  encode "$SRC/$clip/${clip}_retargeted.mp4" "$clip" "$ss"
-  encode "$SRC/gmr/$clip/${clip}_gmr.mp4" "${clip}_gmr" "$ss"
-  [ -s "$SRC/$clip/${clip}_tracking_error.png" ] && \
-    cp -f "$SRC/$clip/${clip}_tracking_error.png" "$A/plots/$clip.png"
-done <<'CLIPS'
+# The original motion-retargeting output tree is no longer present on this
+# workstation. Keep its checked-in web assets, and rebuild that section only
+# when the source tree is restored.
+if [ -n "$SRC" ]; then
+  # clip | poster fraction (same frame of the motion used for both stages)
+  while read -r clip ss; do
+    [ -z "$clip" ] && continue
+    encode "$SRC/$clip/${clip}_retargeted.mp4" "$clip" "$ss"
+    encode "$SRC/gmr/$clip/${clip}_gmr.mp4" "${clip}_gmr" "$ss"
+    [ -s "$SRC/$clip/${clip}_tracking_error.png" ] && \
+      cp -f "$SRC/$clip/${clip}_tracking_error.png" "$A/plots/$clip.png"
+  done <<'CLIPS'
 walk 0.5
 walk_multi 0.62
 dance 0.5
@@ -51,10 +56,13 @@ kick 0.86
 jump 0.42
 CLIPS
 
-# reel — always refresh (the split reel replaced the stage-1-only one)
-cp -f "$SRC/demo_reel.mp4" "$A/video/reel.mp4"
-ffmpeg -y -v error -nostdin -ss 10 -i "$SRC/demo_reel.mp4" -frames:v 1 -q:v 4 "$A/poster/reel.jpg"
-echo "reel: refreshed ($(du -h "$A/video/reel.mp4" | cut -f1)) + poster"
+  # reel — always refresh (the split reel replaced the stage-1-only one)
+  cp -f "$SRC/demo_reel.mp4" "$A/video/reel.mp4"
+  ffmpeg -y -v error -nostdin -ss 10 -i "$SRC/demo_reel.mp4" -frames:v 1 -q:v 4 "$A/poster/reel.jpg"
+  echo "reel: refreshed ($(du -h "$A/video/reel.mp4" | cut -f1)) + poster"
+else
+  echo "SKIP legacy motion-retargeting sources: $HOME/ben_robotics/projects/humanoid-motion-retargeting/output"
+fi
 
 # --- Stage 3: physics tracking (projects/g1-physics-tracking) ----------------
 # Two-pane renders get a caption burned into each pane (top-left) so the
@@ -207,6 +215,30 @@ ur5e_moveit_pick_place_sim.mp4 ur5e_pick_place 0.45
 turtlebot3_nav2_waypoints_sim.mp4 nav2_waypoints 0.50
 SIMDEMOS
 
+# --- Mobile manipulation: UI-operated simulated pick + place ----------------
+# Full 143.5 s recording: MuJoCo cell viewer left, RobotTaskPlatform UI right.
+encode "$MM_SRC" mobile_manipulation_demo 0.33
+
+# --- SIU jump: 2x offscreen render from the preserved 50 Hz trace ------------
+SIU_SRC="$HOME/ben_robotics/experiments/mini-pi-plus-siu-runup-2026-11-26/runup_siu_final_hires.mp4"
+if [ -s "$SIU_SRC" ]; then
+  if [ ! -s "$A/video/siu_policy.mp4" ] || [ "$SIU_SRC" -nt "$A/video/siu_policy.mp4" ]; then
+    ffmpeg -y -v error -nostdin -i "$SIU_SRC" \
+      -vf "scale='min(1600\,iw)':-2,setsar=1" \
+      -c:v libx264 -preset medium -crf 24 -an -movflags +faststart \
+      "$A/video/siu_policy.mp4"
+    echo "video: siu_policy ($(du -h "$A/video/siu_policy.mp4" | cut -f1))"
+  fi
+  if [ ! -s "$A/poster/siu_policy.jpg" ] || \
+     [ "$A/video/siu_policy.mp4" -nt "$A/poster/siu_policy.jpg" ]; then
+    ffmpeg -y -v error -nostdin -ss 3.4 -i "$A/video/siu_policy.mp4" \
+      -frames:v 1 -q:v 3 "$A/poster/siu_policy.jpg"
+    echo "poster: siu_policy"
+  fi
+else
+  echo "SKIP SIU high-resolution master: $SIU_SRC"
+fi
+
 # --- Figure-style hero loops (clean, title-card-free) ------------------------
 # Short muted loops for the opening hero and the project hero sections. Each is
 # cut from an asset already produced above (or from the P0.8 showcase capture)
@@ -249,6 +281,8 @@ hero "$A/video/p08_slam_showcase.mp4" cloud_full 10 25 8 \
 hero "$A/video/reel.mp4" hero_retarget 4 40 6
 # UR5e capstone: skip the 4 s title card, keep the sense-plan-grasp-place run.
 hero "$A/video/ur5e_pick_place.mp4" hero_arm 4 60 20
+# Mobile manipulation: arm motion while the platform advances the pick graph.
+hero "$A/video/mobile_manipulation_demo.mp4" mobile_manipulation_hero 38 16 4
 
 echo "--- totals ---"
 du -sh "$A/video" "$A/poster" "$A/plots"

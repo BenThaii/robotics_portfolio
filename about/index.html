@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Thai — About</title>
+<meta name="description" content="Ben Thai: robotics engineer and former oil & gas project manager, focused on how real robots are controlled, integrated and put to work.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='3' y='3' width='5' height='5' fill='%23fff'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23fff'/%3E%3Crect x='0' y='10' width='8' height='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.v3.css">
+<style>
+  .hero--portrait .hero__media img{object-position:50% 20%}
+  .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 44px;margin-top:26px}
+  .contact-card{display:block;padding:26px 22px 26px 0;border-bottom:1px solid var(--rule)}
+  .contact-card small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+  .contact-card span{display:block;font-family:var(--display);font-size:clamp(18px,2.1vw,28px);
+    font-weight:500;letter-spacing:-.01em;line-height:1.25;color:#fff}
+  .contact-card:hover span{color:var(--dim)}
+  @media (max-width:900px){
+    .contact-grid{grid-template-columns:1fr;gap:20px}
+    .hero--portrait{grid-template-rows:minmax(0,1fr) auto}
+    .hero--portrait .hero__content{align-self:end}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav__left">
+    <a class="nav__back" href="../">← All projects</a>
+    <span class="nav__sep"></span>
+    <a class="nav__brand" href="../about/">
+      <svg class="nav__mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="10" y="0" width="4" height="4"/><rect x="10" y="6" width="10" height="8"/><rect x="0" y="10" width="8" height="6"/></svg>
+      About
+    </a>
+  </div>
+  <div class="nav__links">
+    <a href="#background">Background</a>
+    <a href="#focus">Focus</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+</nav>
+<div class="nav__menu" id="navmenu">
+  <a href="../">← All projects</a>
+  <a href="#background">Background</a>
+  <a href="#focus">Focus</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<section class="hero hero--portrait">
+  <div class="hero__media">
+    <img src="../assets/fig/ben_thai_portrait.jpg" alt="Ben Thai in a dark suit, standing against a plain light background.">
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="hero__content">
+    <p class="hero__kicker">Ben Thai · About</p>
+    <h1 class="hero__title">Robotics engineering, with project delivery behind it.</h1>
+    <p class="hero__desc">I trained as a robotics engineer and spent four years delivering oil &amp; gas projects.</p>
+  </div>
+  <a class="hero__cta" href="#contact">Get in touch
+    <svg viewBox="0 0 12 13" fill="none" aria-hidden="true"><path d="M0.75 11.75L11.25 1.25M11.25 1.25H0.75M11.25 1.25V11.75" stroke-width="1.2"/></svg>
+  </a>
+</section>
+
+<div class="wrap">
+
+  <h2 id="background" class="first">Where I came from</h2>
+  <div class="grid2">
+    <div class="card"><div class="n">Industry</div><h3>Project engineer, then project manager</h3>
+      <p>Four years at an oil &amp; gas EPC company, delivering work against schedule, cost and site constraints.</p></div>
+    <div class="card"><div class="n">Training</div><h3>Robotics engineering</h3>
+      <p>Undergraduate work in robotics, then a master's in AI+x. My interest is implementation: how real robots
+      are controlled, integrated and put to work.</p></div>
+  </div>
+
+  <figure>
+    <img src="../assets/fig/oil_rig_first_oil.jpg" alt="Offshore oil platform with a Congratulations on First Oil milestone banner hung between decks, crew standing behind it.">
+    <figcaption>the platform at first oil · the most recent project I managed in oil &amp; gas</figcaption>
+  </figure>
+
+  <h2 id="focus">What I want robots to do</h2>
+  <p class="lead">I care about application-first robotics: systems that solve a current problem for a customer,
+  not demos that stop at the lab bench.</p>
+  <div class="grid2">
+    <div class="card"><div class="n">01</div><h3>Industrial robotics and monitoring</h3>
+      <p>Robots in production settings, where reliability and cycle time matter more than a single successful run.</p></div>
+    <div class="card"><div class="n">02</div><h3>Data pipelines for model training</h3>
+      <p>Gathering and structuring real robot data so models can be trained, evaluated and redeployed.</p></div>
+    <div class="card"><div class="n">03</div><h3>Hard environments</h3>
+      <p>Remote, unsafe, dirty, dangerous or otherwise unreachable places — where a robot is the practical option.</p></div>
+    <div class="card"><div class="n">04</div><h3>China's robotics frontier</h3>
+      <p>Working close to Chinese robotics companies and customers, and carrying that experience into
+      application-focused robotics work of my own.</p></div>
+  </div>
+
+  <h2 id="education">Education</h2>
+  <div class="grid2">
+    <div class="card"><div class="n">Tsinghua SIGS</div><h3>AI+x, master's</h3>
+      <p>Graduate work in AI and robotics at Tsinghua SIGS.</p></div>
+    <div class="card"><div class="n">University of Toronto</div><h3>BASc, Engineering Science</h3>
+      <p>Robotics Engineering major, Faculty of Applied Science &amp; Engineering.</p></div>
+  </div>
+
+  <h2 id="contact">Contact</h2>
+  <p class="lead">Email reaches me fastest.</p>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:caigb26@mails.tsinghua.edu.cn">
+      <small>Tsinghua SIGS</small>
+      <span>caigb26@mails.tsinghua.edu.cn</span>
+    </a>
+    <a class="contact-card" href="mailto:ben.thai-2022@alumni.utoronto.ca">
+      <small>University of Toronto</small>
+      <span>ben.thai-2022@alumni.utoronto.ca</span>
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="cols">
+    <div>Ben Thai · robotics portfolio · 2026</div>
+    <div><a href="../">← All projects</a> · <a href="../reports/">Technical reports</a></div>
+  </div>
+  <p class="fine">UR12e · SEER AMR · RGB-D · GraspGen · NVBlox · cuRobo · MuJoCo · Isaac Sim</p>
+</footer>
+
+<script src="../assets/site.v3.js"></script>
+</body>
+</html>

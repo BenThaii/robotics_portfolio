@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ben Thai — UR5e manipulation with MoveIt 2 · Technical report</title>
 <meta name="description" content="Technical report: UR5e manipulation with MoveIt 2.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='3' y='3' width='5' height='5' fill='%23fff'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.v3.css">
 <style>
 .report{position:relative;z-index:1;max-width:980px;margin:0 auto;
   padding:190px 32px 96px;color:var(--paper)}
@@ -55,6 +58,7 @@
 <nav class="nav" aria-label="Primary">
   <div class="nav__left">
     <a class="nav__back" href="../">← All projects</a>
+    <a class="nav__back" href="../about/">About</a>
     <span class="nav__sep"></span>
     <a class="nav__brand" href="index.html">
       <svg class="nav__mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="10" y="0" width="4" height="4"/><rect x="10" y="6" width="10" height="8"/><rect x="0" y="10" width="8" height="6"/></svg>
@@ -70,17 +74,17 @@
 </nav>
 <div class="nav__menu" id="navmenu">
   <a href="../">← All projects</a>
+  <a href="../about/">About</a>
   <a href="index.html">Reports index</a>
   <a href="../robot-arm/">Project page</a>
 </div>
 <main class="report">
-  <p class="report__kicker">Technical report · 04 / 05</p>
+  <p class="report__kicker">Technical report · 04 / 06</p>
   <h1>UR5e manipulation with MoveIt 2</h1>
   <article class="report__body">
 <p><strong>Project:</strong> Five-phase industrial-arm program (i01–i05) on a simulated UR5e,
 ending in a perception-driven pick-and-place mission.
-<strong>Demo:</strong> <a href="https://benthaii.github.io/robotics_portfolio/robot-arm/">https://benthaii.github.io/robotics_portfolio/robot-arm/</a>
-<strong>Scope:</strong> Gazebo simulation only. No physical arm was driven.</p>
+<strong>Demo:</strong> <a href="https://benthaii.github.io/robotics_portfolio/robot-arm/">https://benthaii.github.io/robotics_portfolio/robot-arm/</a></p>
 <hr />
 <h2>1. What was built</h2>
 <p>A five-phase ladder, each phase with a runbook and study doc:</p>
@@ -112,7 +116,7 @@ ending in a perception-driven pick-and-place mission.
 <td>i05</td>
 <td>Pick-and-place mission — sense → plan → grasp → place</td>
 </tr>
-
+</tbody>
 </table>
 <p>The mission ran twice in the live sim, both times end to end.</p>
 <h2>2. Stack</h2>
@@ -144,18 +148,6 @@ arm plans around and grasps.</p>
 expected observations, and the six live findings record defects and behaviours
 with root causes rather than silent patches. Acceptance was a live-tested PASS,
 not code-review-only completion.</p>
-<h2>6. Honest scope</h2>
-<ul>
-<li><strong>Simulation only</strong> — every result in this track runs in Gazebo against
-  the simulated UR5e; no physical-robot operation is claimed.</li>
-<li>i01–i05 prove pipeline competence in manipulation simulation, not industrial
-  deployment experience.</li>
-<li>No invented metrics: the six findings, PASS ×2 and stage counts are the
-  verified record. No success rates or accuracy numbers without a source.</li>
-<li>Self-directed learning program — no employer, title or dates attached.
-  AI-assisted development: designed and verified by the author, executed with
-  AI coding tools.</li>
-</ul>
 <h2>7. Reproduce</h2>
 <pre><code class="language-bash"># ROS 2 Jazzy + Gazebo + MoveIt 2:
 #   i01 ros2_control bring-up → i02 MoveIt kinematics → i03 scripted missions
@@ -163,14 +155,28 @@ not code-review-only completion.</p>
 </code></pre>
   </article>
   <nav class="report__pager" aria-label="Reports">
-    <a href="03-mobile-robot.html"><small>← Previous report</small>RGB-D SLAM and navigation on a real mobile robot</a><a href="cpp-ik-port.html"><small>Next report →</small>C++ port — bounded differential IK / retargeting</a>
+    <a href="03-mobile-robot.html"><small>← Previous report</small>RGB-D SLAM and navigation on a real mobile robot</a><a href="05-mobile-manipulation.html"><small>Next report →</small>Mobile manipulation and learned grasping</a>
   </nav>
 </main>
 <footer class="index" id="index">
   <div class="index__inner">
     <div>
       <h2 class="index__word">Ben<br>Thai</h2>
-      <p class="index__tag">Robots that see, move and act. Seven builds, recorded end to end.</p>
+      <p class="index__tag">Robots that see, move and act. Eight builds, recorded end to end.</p>
+      <div class="index__bio">
+        <div>
+          <p class="bio__label">In brief</p>
+          <p class="bio__text">Robotics engineer by training, project manager by experience. I now work on application-first robotics — systems that solve a real problem, not demos that stop at the lab bench.</p>
+          <div class="bio__detail">
+          <span>Four years delivering oil &amp; gas projects</span>
+          <span>BASc Engineering Science (Robotics), University of Toronto</span>
+          <span>AI+x master's, Tsinghua SIGS</span>
+        </div>
+          <a class="bio__button" href="../about/">About me
+            <svg viewBox="0 0 12 13" fill="none" aria-hidden="true"><path d="M0.75 11.75L11.25 1.25M11.25 1.25H0.75M11.25 1.25V11.75" stroke-width="1.3"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
     <ol class="index__list">
       <li><a href="../motion-retargeting/"><span class="num">01</span> Motion retargeting</a></li>
@@ -180,6 +186,7 @@ not code-review-only completion.</p>
       <li><a href="../imitation-learning/"><span class="num">05</span> Imitation learning</a></li>
       <li><a href="../depth-anchor/"><span class="num">06</span> Depth-anchored BA</a></li>
       <li><a href="../siu-jump/"><span class="num">07</span> SIU jump</a></li>
+      <li><a href="../mobile-manipulation/"><span class="num">08</span> Mobile manipulation + learned grasping</a></li>
     </ol>
   </div>
   <div class="index__foot">
@@ -188,6 +195,6 @@ not code-review-only completion.</p>
     <span>Simulation and real hardware labelled throughout</span>
   </div>
 </footer>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.v3.js"></script>
 </body>
 </html>

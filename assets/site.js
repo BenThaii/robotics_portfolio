@@ -20,18 +20,22 @@
     });
   }
 
-  /* --- nav text colour over the light index ------------------------------ */
+  /* --- nav state: solid band once scrolled; dark ink over the light index -- */
   var nav   = document.querySelector('.nav');
   var index = document.querySelector('.index');
-  function navColor(){
-    if(!nav || !index) return;
+  function navState(){
+    if(!nav) return;
+    var navH = nav.offsetHeight;
+    nav.classList.toggle('is-scrolled', window.scrollY > 24);
+    if(!index) return;
     var r = index.getBoundingClientRect();
-    nav.classList.toggle('is-dark', r.top <= 74 && r.bottom > 0);
+    /* the nav is dark-on-light only while the light footer sits behind it */
+    nav.classList.toggle('is-dark', r.top <= navH && r.bottom > 0);
   }
-  if(nav && index){
-    window.addEventListener('scroll', navColor, {passive:true});
-    window.addEventListener('resize', navColor);
-    navColor();
+  if(nav){
+    window.addEventListener('scroll', navState, {passive:true});
+    window.addEventListener('resize', navState);
+    navState();
   }
 
   /* --- muted loop videos: optional clean in/out window, play in view ----- */

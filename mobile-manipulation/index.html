@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Thai — Mobile Manipulation + Learned Grasping · UR12e + SEER AMR</title>
+<meta name="description" content="A browser-operated UR12e mobile-manipulation platform with wrist RGB-D perception, learned grasp proposals, collision-aware planning and a recorded simulated pick-and-place. Physical robot operation completed; quantitative grasp results are simulation evidence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='3' y='3' width='5' height='5' fill='%23fff'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.v3.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav__left">
+    <a class="nav__back" href="../">← All projects</a>
+    <a class="nav__back" href="../about/">About</a>
+    <span class="nav__sep"></span>
+    <a class="nav__brand" href="../">
+      <svg class="nav__mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="10" y="0" width="4" height="4"/><rect x="10" y="6" width="10" height="8"/><rect x="0" y="10" width="8" height="6"/></svg>
+      Mobile manipulation
+    </a>
+  </div>
+  <div class="nav__links">
+    <a href="#platform">Platform</a>
+    <a href="#demo">Recorded demo</a>
+    <a href="#grasping">Learned grasping</a>
+    <a href="../reports/05-mobile-manipulation.html">Technical report</a>
+    <a href="../motion-retargeting/">Next →</a>
+  </div>
+  <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+</nav>
+<div class="nav__menu" id="navmenu">
+  <a href="../">← All projects</a>
+  <a href="../about/">About</a>
+  <a href="#platform">Platform</a>
+  <a href="#demo">Recorded demo</a>
+  <a href="#grasping">Learned grasping</a>
+  <a href="../reports/05-mobile-manipulation.html">Technical report</a>
+  <a href="../motion-retargeting/">Next project →</a>
+</div>
+
+<section class="hero hero--stage">
+  <div class="hero__media">
+    <video muted loop playsinline autoplay preload="metadata" poster="../assets/poster/mobile_manipulation_hero.jpg">
+      <source src="../assets/video/mobile_manipulation_hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="hero__content">
+    <p class="hero__kicker">08 / Robotics integration · UR12e + SEER AMR · simulated demo</p>
+    <h1 class="hero__title">Mobile manipulation, from the browser to the gripper.</h1>
+    <p class="hero__desc">A task graph drives the base, arm, wrist RGB-D camera and gripper.
+    Learned grasp proposals are screened for contact and arm clearance before motion planning.</p>
+    <div class="hero__result">
+      <span class="n">8/10</span>
+      <span class="l">pick-and-place acceptance in MuJoCo and Isaac Sim · zero collisions</span>
+      <span class="e">Observed</span>
+    </div>
+  </div>
+  <a class="hero__cta" href="#demo">Watch the 143.5 s UI-operated demo
+    <svg viewBox="0 0 12 13" fill="none" aria-hidden="true"><path d="M0.75 11.75L11.25 1.25M11.25 1.25H0.75M11.25 1.25V11.75" stroke-width="1.2"/></svg>
+  </a>
+</section>
+
+<div class="wrap">
+
+<div class="legend">
+  <span class="badge">physical UR12e / SEER operation <b>completed</b> <span class="ev">Confirmed</span></span>
+  <span class="badge">synthetic vision <b>80/80</b> single-target trials <span class="ev">Observed</span></span>
+  <span class="badge">wrist fine-tune <b>6/48 → 9/48</b> dual-friction views <span class="ev">Observed</span></span>
+  <span class="badge">MuJoCo + Isaac Sim <b>0 collisions</b> <span class="ev">Observed</span></span>
+</div>
+
+<h2 id="platform" class="first">One task graph, four devices, one operator console</h2>
+<p class="lead">RobotTaskPlatform coordinates a SEER AMR, UR12e cobot, wrist RGB-D camera and
+MFGB gripper. The web console exposes teleoperation, task authoring, run history, alarms and
+device diagnostics; the backend executes the same device and task-control interfaces used by
+the simulation harnesses.</p>
+<div class="grid2">
+  <div class="card"><div class="n">01</div><h3>Task orchestration</h3>
+    <p>A DAG and state-machine runtime sequence perception, base motion, arm motion and gripper I/O.
+    Permission flags, control leases and idempotent operation IDs guard device commands.</p></div>
+  <div class="card"><div class="n">02</div><h3>Device layer</h3>
+    <p>Native TCP drivers expose navigation, arm control, gripper state and wrist-camera capture.
+    The stack is not ROS-based.</p></div>
+  <div class="card"><div class="n">03</div><h3>Wrist perception</h3>
+    <p>RGB-D capture is paired with the exposure-time robot pose and active tool frame.
+    Segmentation produces an object cloud in the robot base frame.</p></div>
+  <div class="card"><div class="n">04</div><h3>Planning and execution</h3>
+    <p>Grasp candidates pass contact and arm-clearance screening before collision-aware planning
+    with NVBlox and cuRobo. The task runtime then executes the motion and gripper sequence.</p></div>
+</div>
+
+<h2 id="demo">The recorded UI-operated pick and place</h2>
+<p class="lead">The full 143.5 s recording shows the MuJoCo cell on the left and the platform UI on
+the right. The operator starts the task from the browser; the pick and place operations both
+return <code>executed: true</code> <span class="ev">Observed</span>.</p>
+<div class="video-card" id="demo-video">
+  <video controls muted playsinline preload="metadata" poster="../assets/poster/mobile_manipulation_demo.jpg">
+    <source src="../assets/video/mobile_manipulation_demo.mp4" type="video/mp4">
+  </video>
+  <div class="cap"><span>mobile_manipulation_demo.mp4 · 143.5 s · MuJoCo + platform UI · simulation</span>
+    <span>pick executed · place executed · no audio</span></div>
+</div>
+<p class="lead" style="margin-top:24px">The demo used a mid-run ranking gate to resolve a near-tie.
+A candidate-exhaustion defect found during the run remains documented rather than hidden.</p>
+
+<h2 id="grasping">Learned grasp proposals, screened before motion</h2>
+<p class="lead">GraspGen supplies candidate grasps from the wrist point cloud. The platform adds the
+robot-specific work: transform validation, contact checks, arm-clearance screening, payload
+clearance, deterministic replay and a fitted reranker.</p>
+<div class="formula">B_from_Point = B_from_Tool0(exposure) @ Tool0_from_CAM_LEFT @ CAM_LEFT_from_Point</div>
+<div class="grid3" style="margin-top:30px">
+  <div class="statcard"><div class="big">6/48 → 9/48</div><div class="lab">first-choice views passing both friction settings after wrist fine-tuning</div></div>
+  <div class="statcard"><div class="big">0.2357 → 0.5620</div><div class="lab">average precision on the same synthetic wrist test</div></div>
+  <div class="statcard"><div class="big">29/48 → 38/48</div><div class="lab">synthetic views passing both contact timesteps after mesh-clearance screening</div></div>
+</div>
+
+<h3>Deployment gate and rollback</h3>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>candidate</th><th>MuJoCo</th><th>Isaac Sim</th><th>collisions</th><th>decision</th></tr></thead>
+    <tbody>
+      <tr><td>pinned wrist deployment</td><td>10/10</td><td>8/10</td><td>0</td><td>accepted</td></tr>
+      <tr><td>successor reranker</td><td>10/10</td><td>3/10</td><td>0</td><td>rolled back · below 8/10 Isaac gate</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="5">Simulation evidence · 2 mm / 2° pose tolerance · successor remains a research candidate</td></tr></tfoot>
+  </table>
+</div>
+<p class="lead" style="margin-top:24px">The broader synthetic study covered 415 eligible attempts.
+Forty-seven passed both friction settings, spanning 15 of 48 views and 10 of 24 objects; two
+views had no eligible candidate. The fitted first choice passed both contact timesteps at 17
+views versus 8 for the frozen wrist order, while the full shortlist found a pass in 29 views.</p>
+
+<h2 id="evidence">What the numbers establish</h2>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>evidence</th><th>result</th><th>scope</th></tr></thead>
+    <tbody>
+      <tr><td>synthetic vision</td><td>80/80 single-target successes · 30/30 empty rejects · 30/30 two-target rejects · 20/20 out-of-area rejects</td><td>simulation / synthetic vision</td></tr>
+      <tr><td>synthetic pose error</td><td>1.08 mm median planar · 2.07 mm p95 planar · 2.03 mm p95 depth</td><td>simulation / synthetic vision</td></tr>
+      <tr><td>platform acceptance</td><td>MuJoCo 8/10 · Isaac Sim 8/10 · zero collisions</td><td>simulation</td></tr>
+      <tr><td>recorded UI demo</td><td>143.5 s · pick and place executed</td><td>simulation</td></tr>
+      <tr><td>physical robot operation</td><td>completed</td><td>UR12e + SEER AMR · detailed task metrics not recorded</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="pager">
+  <a href="../siu-jump/"><small>← Previous project</small>SIU jump</a>
+  <a href="../motion-retargeting/"><small>Next project →</small>Motion retargeting</a>
+</div>
+
+<footer>
+  <div class="cols">
+    <div>Ben Thai · robotics portfolio · 2026</div>
+    <div><a href="../">← All projects</a> · <a href="../reports/05-mobile-manipulation.html">Technical report →</a> · <a href="../motion-retargeting/">Next: motion retargeting →</a></div>
+  </div>
+  <p class="fine">UR12e · SEER AMR · RGB-D · GraspGen · NVBlox · cuRobo · MuJoCo · Isaac Sim</p>
+</footer>
+
+</div>
+
+<footer class="index" id="index">
+  <div class="index__inner">
+    <div>
+      <h2 class="index__word">Ben<br>Thai</h2>
+      <p class="index__tag">Robots that see, move and act. Eight builds, recorded end to end.</p>
+      <div class="index__bio">
+        <div>
+          <p class="bio__label">In brief</p>
+          <p class="bio__text">Robotics engineer by training, project manager by experience. I now work on application-first robotics — systems that solve a real problem, not demos that stop at the lab bench.</p>
+          <div class="bio__detail">
+          <span>Four years delivering oil &amp; gas projects</span>
+          <span>BASc Engineering Science (Robotics), University of Toronto</span>
+          <span>AI+x master's, Tsinghua SIGS</span>
+        </div>
+          <a class="bio__button" href="../about/">About me
+            <svg viewBox="0 0 12 13" fill="none" aria-hidden="true"><path d="M0.75 11.75L11.25 1.25M11.25 1.25H0.75M11.25 1.25V11.75" stroke-width="1.3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <ol class="index__list">
+      <li><a href="../motion-retargeting/"><span class="num">01</span> Motion retargeting</a></li>
+      <li><a href="../motion-physics/"><span class="num">02</span> Motion + physics</a></li>
+      <li><a href="../mobile-robot/"><span class="num">03</span> RGB-D SLAM &amp; navigation</a></li>
+      <li><a href="../robot-arm/"><span class="num">04</span> Robot-arm manipulation</a></li>
+      <li><a href="../imitation-learning/"><span class="num">05</span> Imitation learning</a></li>
+      <li><a href="../depth-anchor/"><span class="num">06</span> Depth-anchored BA</a></li>
+      <li><a href="../siu-jump/"><span class="num">07</span> SIU jump</a></li>
+      <li><a href="../mobile-manipulation/"><span class="num">08</span> Mobile manipulation + learned grasping</a></li>
+    </ol>
+  </div>
+  <div class="index__foot">
+    <span>© Ben Thai 2026</span>
+    <span>All media recorded from the builds themselves</span>
+    <span>Simulation and real hardware labelled throughout</span>
+  </div>
+</footer>
+
+<script src="../assets/site.v3.js"></script>
+</body>
+</html>

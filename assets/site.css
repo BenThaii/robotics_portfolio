@@ -47,7 +47,8 @@ img,video{display:block;max-width:100%}
   padding:0 var(--pad);
   /* readability band: several project clips are light screen captures */
   background:linear-gradient(to bottom, rgba(0,0,0,.82) 0%, rgba(0,0,0,.34) 58%, rgba(0,0,0,0) 100%);
-  transition:color .35s ease,background .35s ease}
+  transition:color .35s ease,background .35s ease,border-color .35s ease;
+  border-bottom:1px solid transparent}
 .nav__brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;
   font-family:var(--display);font-size:14px;font-weight:500;
   letter-spacing:.28px;text-transform:uppercase;white-space:nowrap}
@@ -60,9 +61,21 @@ img,video{display:block;max-width:100%}
 .nav__links a:hover,.nav__back:hover{opacity:.5}
 .nav__left{display:flex;align-items:center;gap:28px;min-width:0}
 .nav__sep{width:1px;height:16px;background:currentColor;opacity:.35}
-/* over the light index footer */
-.nav.is-dark{color:var(--ink);background:transparent}
+/* Once the page scrolls the bar becomes a solid band. The old transparent
+   nav let footer / hero type scroll straight through the links. */
+.nav.is-scrolled{background:rgba(8,8,8,.95);border-bottom-color:rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* over the light index footer — still opaque so nothing shows through */
+.nav.is-dark{color:var(--ink);background:rgba(231,231,229,.97);
+  border-bottom-color:var(--rule-dark)}
 .nav.is-dark .nav__mark rect{fill:var(--ink)}
+/* tight desktop widths: keep the whole bar on one line */
+@media (min-width:901px) and (max-width:1360px){
+  .nav__links{gap:18px}
+  .nav__links a,.nav__back{font-size:12px;letter-spacing:.18em}
+  .nav__left{gap:18px}
+  .nav__brand{font-size:12px}
+}
 
 .nav__toggle{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);
   border-radius:999px;background:transparent;color:#fff;cursor:pointer;
@@ -137,6 +150,25 @@ img,video{display:block;max-width:100%}
   font-weight:500;line-height:.84;letter-spacing:-.045em;text-transform:uppercase;margin:0}
 .index__tag{font-family:var(--display);font-size:13px;letter-spacing:.2em;
   text-transform:uppercase;color:rgba(12,12,12,.6);margin:28px 0 0;max-width:26ch;line-height:1.6}
+.index__bio{margin-top:44px;max-width:50ch;border-top:1px solid var(--rule-dark);padding-top:24px}
+.index__bio .bio__label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(12,12,12,.62);margin:0 0 12px}
+.index__bio .bio__text{margin:0;font-family:var(--display);font-size:clamp(16px,1.55vw,20px);
+  font-weight:500;line-height:1.42;letter-spacing:-.012em;color:var(--ink)}
+.index__bio .bio__detail{margin:16px 0 0;display:grid;gap:7px;
+  font-size:13px;line-height:1.45;color:rgba(12,12,12,.86)}
+.index__bio .bio__detail span{display:block;position:relative;padding-left:16px}
+.index__bio .bio__detail span::before{content:"";position:absolute;left:0;top:.62em;
+  width:6px;height:1px;background:rgba(12,12,12,.55)}
+.bio__button{display:inline-flex;align-items:center;justify-content:center;gap:18px;
+  margin-top:26px;padding:14px 22px;border:1px solid var(--ink);border-radius:999px;
+  font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--paper);background:var(--ink);
+  transition:background .25s ease,color .25s ease,transform .25s ease}
+.bio__button:hover{background:transparent;color:var(--ink);transform:translateY(-2px)}
+.bio__button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bio__button svg{width:12px;height:13px;flex:0 0 auto}
+.bio__button svg path{stroke:currentColor}
 .index__list{list-style:none;margin:0;padding:0}
 .index__list li{border-bottom:1px solid var(--rule-dark)}
 .index__list li:first-child{border-top:1px solid var(--rule-dark)}

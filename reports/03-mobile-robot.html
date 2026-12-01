@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ben Thai — RGB-D SLAM and navigation on a real mobile robot · Technical report</title>
 <meta name="description" content="Technical report: RGB-D SLAM and navigation on a real mobile robot.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='3' y='3' width='5' height='5' fill='%23fff'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.v3.css">
 <style>
 .report{position:relative;z-index:1;max-width:980px;margin:0 auto;
   padding:190px 32px 96px;color:var(--paper)}
@@ -55,6 +58,7 @@
 <nav class="nav" aria-label="Primary">
   <div class="nav__left">
     <a class="nav__back" href="../">← All projects</a>
+    <a class="nav__back" href="../about/">About</a>
     <span class="nav__sep"></span>
     <a class="nav__brand" href="index.html">
       <svg class="nav__mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="10" y="0" width="4" height="4"/><rect x="10" y="6" width="10" height="8"/><rect x="0" y="10" width="8" height="6"/></svg>
@@ -70,11 +74,12 @@
 </nav>
 <div class="nav__menu" id="navmenu">
   <a href="../">← All projects</a>
+  <a href="../about/">About</a>
   <a href="index.html">Reports index</a>
   <a href="../mobile-robot/">Project page</a>
 </div>
 <main class="report">
-  <p class="report__kicker">Technical report · 03 / 05</p>
+  <p class="report__kicker">Technical report · 03 / 06</p>
   <h1>RGB-D SLAM and navigation on a real mobile robot</h1>
   <article class="report__body">
 <p><strong>Project:</strong> RTAB-Map RGB-D SLAM on a Kobuki base, then Nav2 navigation on the
@@ -183,16 +188,6 @@ warping the room; the anchor buys a metric map for 0.04 px. RTAB-Map's optimized
 are the reference in both tests, not independent ground truth. The full result —
 explainer video, annotated procedure drive and ablation figures — has its own page:
 <a href="https://benthaii.github.io/robotics_portfolio/depth-anchor/">depth-anchored BA</a>.</p>
-<h2>6. Honest scope</h2>
-<ul>
-<li>Real hardware: the map, fused cloud, Nav2 goal error and the depth-anchored BA
-  results (two recorded drives). Simulation: the waypoint mission and the p08
-  structure-from-motion ablation. Labelled separately throughout.</li>
-<li>This is a learning rig — not a product, no users, no fleet.</li>
-<li>Self-directed program — no employer, title or dates attached. AI coding agents
-  wrote substantial code under the author's direction; the verifiable contribution
-  is program design, execution, verification and debugging.</li>
-</ul>
 <h2>7. Reproduce</h2>
 <pre><code class="language-bash"># simulation track (ROS 2 Jazzy):
 #   slam_toolbox mapping → save map → map_server + AMCL → Nav2 waypoints
@@ -208,7 +203,21 @@ explainer video, annotated procedure drive and ablation figures — has its own 
   <div class="index__inner">
     <div>
       <h2 class="index__word">Ben<br>Thai</h2>
-      <p class="index__tag">Robots that see, move and act. Seven builds, recorded end to end.</p>
+      <p class="index__tag">Robots that see, move and act. Eight builds, recorded end to end.</p>
+      <div class="index__bio">
+        <div>
+          <p class="bio__label">In brief</p>
+          <p class="bio__text">Robotics engineer by training, project manager by experience. I now work on application-first robotics — systems that solve a real problem, not demos that stop at the lab bench.</p>
+          <div class="bio__detail">
+          <span>Four years delivering oil &amp; gas projects</span>
+          <span>BASc Engineering Science (Robotics), University of Toronto</span>
+          <span>AI+x master's, Tsinghua SIGS</span>
+        </div>
+          <a class="bio__button" href="../about/">About me
+            <svg viewBox="0 0 12 13" fill="none" aria-hidden="true"><path d="M0.75 11.75L11.25 1.25M11.25 1.25H0.75M11.25 1.25V11.75" stroke-width="1.3"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
     <ol class="index__list">
       <li><a href="../motion-retargeting/"><span class="num">01</span> Motion retargeting</a></li>
@@ -218,6 +227,7 @@ explainer video, annotated procedure drive and ablation figures — has its own 
       <li><a href="../imitation-learning/"><span class="num">05</span> Imitation learning</a></li>
       <li><a href="../depth-anchor/"><span class="num">06</span> Depth-anchored BA</a></li>
       <li><a href="../siu-jump/"><span class="num">07</span> SIU jump</a></li>
+      <li><a href="../mobile-manipulation/"><span class="num">08</span> Mobile manipulation + learned grasping</a></li>
     </ol>
   </div>
   <div class="index__foot">
@@ -226,6 +236,6 @@ explainer video, annotated procedure drive and ablation figures — has its own 
     <span>Simulation and real hardware labelled throughout</span>
   </div>
 </footer>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.v3.js"></script>
 </body>
 </html>

@@ -2,17 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ben Thai — Depth-anchored Bundle Adjustment on a Real Robot</title>
 <meta name="description" content="Depth-anchored bundle adjustment on real hardware: anchoring every observation with a log-depth term keeps 99.7% of the robot's measured depth — free BA trades it away for reprojection.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='3' y='3' width='5' height='5' fill='%23fff'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.v3.css">
 </head>
 <body>
 
 <nav class="nav" aria-label="Primary">
   <div class="nav__left">
     <a class="nav__back" href="../">← All projects</a>
+    <a class="nav__back" href="../about/">About</a>
     <span class="nav__sep"></span>
     <a class="nav__brand" href="../">
       <svg class="nav__mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="10" y="0" width="4" height="4"/><rect x="10" y="6" width="10" height="8"/><rect x="0" y="10" width="8" height="6"/></svg>
@@ -30,6 +34,7 @@
 </nav>
 <div class="nav__menu" id="navmenu">
   <a href="../">← All projects</a>
+  <a href="../about/">About</a>
   <a href="#result">Result</a>
   <a href="#procedure">Procedure</a>
   <a href="#ablation">Ablation</a>
@@ -130,20 +135,6 @@ per observation.</p>
   </figure>
 </div>
 
-<div class="scope">
-  <h3>Honest scope — what this is NOT</h3>
-  <p>The <strong>depth-anchored BA results are real hardware</strong>, from two drives:
-  the annotated drive (27,755 trimmed observations) and the ablation drive (18,304
-  observations). <strong>RTAB-Map's optimized poses are the reference</strong> the BA
-  trajectory is measured against — a consistency check against the same SLAM system,
-  not independent ground truth. The trimmed sets cover the earlier part of each drive,
-  so the BA tiles in the video are final numbers, not a live curve.</p>
-  <p>The comparison is one ablation, not two systems: <strong>same observations, same
-  initialization, only the depth term differs</strong>. Only the 2,105 landmarks carrying
-  observations move between the two solutions; the dense room on screen is the measured
-  map, identical in both panels of the video.</p>
-</div>
-
 <div class="pager">
   <a href="../imitation-learning/"><small>← Previous project</small>Imitation learning</a>
   <a href="../siu-jump/"><small>Next project →</small>SIU jump</a>
@@ -164,7 +155,21 @@ per observation.</p>
   <div class="index__inner">
     <div>
       <h2 class="index__word">Ben<br>Thai</h2>
-      <p class="index__tag">Robots that see, move and act. Seven builds, recorded end to end.</p>
+      <p class="index__tag">Robots that see, move and act. Eight builds, recorded end to end.</p>
+      <div class="index__bio">
+        <div>
+          <p class="bio__label">In brief</p>
+          <p class="bio__text">Robotics engineer by training, project manager by experience. I now work on application-first robotics — systems that solve a real problem, not demos that stop at the lab bench.</p>
+          <div class="bio__detail">
+          <span>Four years delivering oil &amp; gas projects</span>
+          <span>BASc Engineering Science (Robotics), University of Toronto</span>
+          <span>AI+x master's, Tsinghua SIGS</span>
+        </div>
+          <a class="bio__button" href="../about/">About me
+            <svg viewBox="0 0 12 13" fill="none" aria-hidden="true"><path d="M0.75 11.75L11.25 1.25M11.25 1.25H0.75M11.25 1.25V11.75" stroke-width="1.3"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
     <ol class="index__list">
       <li><a href="../motion-retargeting/"><span class="num">01</span> Motion retargeting</a></li>
@@ -174,6 +179,7 @@ per observation.</p>
       <li><a href="../imitation-learning/"><span class="num">05</span> Imitation learning</a></li>
       <li><a href="../depth-anchor/"><span class="num">06</span> Depth-anchored BA</a></li>
       <li><a href="../siu-jump/"><span class="num">07</span> SIU jump</a></li>
+      <li><a href="../mobile-manipulation/"><span class="num">08</span> Mobile manipulation + learned grasping</a></li>
     </ol>
   </div>
   <div class="index__foot">
@@ -183,6 +189,6 @@ per observation.</p>
   </div>
 </footer>
 
-<script src="../assets/site.js"></script>
+<script src="../assets/site.v3.js"></script>
 </body>
 </html>
