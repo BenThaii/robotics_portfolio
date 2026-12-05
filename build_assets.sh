@@ -216,8 +216,39 @@ turtlebot3_nav2_waypoints_sim.mp4 nav2_waypoints 0.50
 SIMDEMOS
 
 # --- Mobile manipulation: UI-operated simulated pick + place ----------------
-# Full 143.5 s recording: MuJoCo cell viewer left, RobotTaskPlatform UI right.
-encode "$MM_SRC" mobile_manipulation_demo 0.33
+# The source is a 1920x1080 desktop recording. Two windows matter: the MuJoCo
+# 3D view and the browser page. mm_pair puts them side by side and drops the
+# rest (dock, clock, window tabs, address bar, the console's breadcrumb row).
+# The window layout is fixed across the recording (checked at 10, 70 and 130
+# s). Native width, 408 + 918 px, so nothing is upscaled.
+#   mm_pair <start s> <dur s> <height px> <filters after the pair> <out mp4>
+mm_pair() {
+  [ -s "$MM_SRC" ] || { echo "MISSING $MM_SRC" >&2; return 0; }
+  [ -s "$5" ] && return 0
+  ffmpeg -y -v error -nostdin -ss "$1" -t "$2" -i "$MM_SRC" -filter_complex "\
+[0:v]crop=408:$3:338:168[l];[0:v]crop=918:$3:976:168[r];[l][r]hstack=inputs=2$4" \
+    -c:v libx264 -preset medium -crf 24 -an -movflags +faststart "$5"
+  echo "video: $(basename "$5") ($(du -h "$5" | cut -f1))"
+}
+# The full recording, 143.5 s, labelled top left: in full screen a viewer no
+# longer sees the caption under the video, and the player's own controls cover
+# the bottom of the clip whenever it is paused.
+mm_pair 0 143.5 890 ",drawtext=fontfile=$FONT:text='MuJoCo · simulated':fontsize=22:fontcolor=white:box=1:boxcolor=0x1c1b19@0.62:boxborderw=8:x=16:y=16" \
+  "$A/video/mobile_manipulation_demo.mp4"
+[ -s "$A/poster/mobile_manipulation_demo.jpg" ] || \
+  ffmpeg -y -v error -nostdin -ss 47.4 -i "$A/video/mobile_manipulation_demo.mp4" \
+    -frames:v 1 -q:v 4 "$A/poster/mobile_manipulation_demo.jpg"
+# Hero: the arm reaches and takes the object at 27 to 32 s of the recording.
+# A stage hero shows its clip from the top of the screen, under the fixed nav
+# (98 px), and the hub card's kicker line reaches the clip's bottom left. So
+# the hero takes black above and below and no label (2026-12-05: the label sat
+# under the nav, then on the kicker). Height 560 keeps the sidebar, the graph
+# and the arm. On a 900 px tall screen the clip is 558 px tall: the footage
+# runs from 87 to 486 px, the hub kicker sits at 540 px.
+mm_pair 25 12 560 ",pad=1326:780:0:120:black" "$A/video/mobile_manipulation_hero.mp4"
+[ -s "$A/poster/mobile_manipulation_hero.jpg" ] || \
+  ffmpeg -y -v error -nostdin -ss 4 -i "$A/video/mobile_manipulation_hero.mp4" \
+    -frames:v 1 -q:v 3 "$A/poster/mobile_manipulation_hero.jpg"
 
 # --- SIU jump: 2x offscreen render from the preserved 50 Hz trace ------------
 SIU_SRC="$HOME/ben_robotics/experiments/mini-pi-plus-siu-runup-2026-11-26/runup_siu_final_hires.mp4"
@@ -281,8 +312,6 @@ hero "$A/video/p08_slam_showcase.mp4" cloud_full 10 25 8 \
 hero "$A/video/reel.mp4" hero_retarget 4 40 6
 # UR5e capstone: skip the 4 s title card, keep the sense-plan-grasp-place run.
 hero "$A/video/ur5e_pick_place.mp4" hero_arm 4 60 20
-# Mobile manipulation: arm motion while the platform advances the pick graph.
-hero "$A/video/mobile_manipulation_demo.mp4" mobile_manipulation_hero 38 16 4
 
 echo "--- totals ---"
 du -sh "$A/video" "$A/poster" "$A/plots"
