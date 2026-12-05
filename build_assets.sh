@@ -250,25 +250,34 @@ mm_pair 25 12 560 ",pad=1326:780:0:120:black" "$A/video/mobile_manipulation_hero
   ffmpeg -y -v error -nostdin -ss 4 -i "$A/video/mobile_manipulation_hero.mp4" \
     -frames:v 1 -q:v 3 "$A/poster/mobile_manipulation_hero.jpg"
 
-# --- SIU jump: 2x offscreen render from the preserved 50 Hz trace ------------
-SIU_SRC="$HOME/ben_robotics/experiments/mini-pi-plus-siu-runup-2026-11-26/runup_siu_final_hires.mp4"
-if [ -s "$SIU_SRC" ]; then
-  if [ ! -s "$A/video/siu_policy.mp4" ] || [ "$SIU_SRC" -nt "$A/video/siu_policy.mp4" ]; then
-    ffmpeg -y -v error -nostdin -i "$SIU_SRC" \
-      -vf "scale='min(1600\,iw)':-2,setsar=1" \
+# --- SIU jump: offscreen renders of the reference and the policy --------------
+# Both renders open with a title band (clip name, run name, seed, timer) in
+# their top 128 of 960 px. Crop the band: it is method detail, and under the
+# site's fixed nav it could not be read. The reference is 800x480, so the same
+# fraction applies and the two videos on the page keep one height. On
+# 2026-12-05 both checked-in assets were recut with this crop.
+#   siu_cut <master mp4> <base>    re-encodes when the master is newer
+SIU_DIR="$HOME/ben_robotics/experiments/mini-pi-plus-siu-runup-2026-11-26"
+SIU_BAND="crop=iw:ih-2*trunc(ih*0.13334/2):0:ih-2*trunc(ih*0.13334/2)"
+siu_cut() {
+  local src="$1" base="$2"
+  [ -s "$src" ] || { echo "SKIP $base: master not found" >&2; return 0; }
+  if [ ! -s "$A/video/$base.mp4" ] || [ "$src" -nt "$A/video/$base.mp4" ]; then
+    ffmpeg -y -v error -nostdin -i "$src" \
+      -vf "scale='min(1600\,iw)':-2,$SIU_BAND,setsar=1" \
       -c:v libx264 -preset medium -crf 24 -an -movflags +faststart \
-      "$A/video/siu_policy.mp4"
-    echo "video: siu_policy ($(du -h "$A/video/siu_policy.mp4" | cut -f1))"
+      "$A/video/$base.mp4"
+    echo "video: $base ($(du -h "$A/video/$base.mp4" | cut -f1))"
   fi
-  if [ ! -s "$A/poster/siu_policy.jpg" ] || \
-     [ "$A/video/siu_policy.mp4" -nt "$A/poster/siu_policy.jpg" ]; then
-    ffmpeg -y -v error -nostdin -ss 3.4 -i "$A/video/siu_policy.mp4" \
-      -frames:v 1 -q:v 3 "$A/poster/siu_policy.jpg"
-    echo "poster: siu_policy"
+  if [ ! -s "$A/poster/$base.jpg" ] || \
+     [ "$A/video/$base.mp4" -nt "$A/poster/$base.jpg" ]; then
+    ffmpeg -y -v error -nostdin -ss 3.4 -i "$A/video/$base.mp4" \
+      -frames:v 1 -q:v 3 "$A/poster/$base.jpg"
+    echo "poster: $base"
   fi
-else
-  echo "SKIP SIU high-resolution master: $SIU_SRC"
-fi
+}
+siu_cut "$SIU_DIR/runup_siu_final_hd.mp4" siu_policy
+siu_cut "$SIU_DIR/runup_siu_preview.mp4" siu_reference
 
 # --- Figure-style hero loops (clean, title-card-free) ------------------------
 # Short muted loops for the opening hero and the project hero sections. Each is
