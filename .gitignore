@@ -1,1 +1,14 @@
 .workbuddy/
+
+# Agent steering and tooling stay local. The repository is public and GitHub
+# Pages serves its root, so anything tracked here is published.
+/AGENTS.md
+/CLAUDE.md
+/docs/
+/scripts/
+/.codebuddy/
+/.kiro/
+/.qoder/
+/.qoder-cn/
+/.trae/
+/.zcode/
