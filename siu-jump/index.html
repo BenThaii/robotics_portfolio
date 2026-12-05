@@ -140,7 +140,7 @@ reported with its number.</p>
       <tr><td>checkpoint 3</td><td>+650</td><td>16/16</td><td>kept</td></tr>
       <tr><td>checkpoint 4 · shipped</td><td>+900</td><td>16/16 on all three training runs · best finish tilt (4.1°) and joint RMSE</td><td>shipped</td></tr>
     </tbody>
-    <tfoot><tr><td colspan="4">16 standing-start trials per training run · runs 71 and 72 for selection, 73 held out · joint RMSE ~0.12–0.13 rad · simulation only</td></tr></tfoot>
+    <tfoot><tr><td colspan="4">16 standing-start trials per training run · two runs for selection, one held out · joint RMSE ~0.12–0.13 rad · simulation only</td></tr></tfoot>
   </table>
 </div>
 
@@ -153,7 +153,7 @@ why the pass gate is the approach distance, not survival.</p>
   <div class="card"><div class="n">05</div><h3>ONNX</h3>
     <p>340 KB graph exported from the shipped checkpoint. Runtime parity against PyTorch:
     max action difference 2.1e-6 across a full 16-trial evaluation, which itself passes
-    16/16 on training run 72 through the same phase gates.</p></div>
+    16/16 on a selection run through the same phase gates.</p></div>
   <div class="card"><div class="n">06</div><h3>What is measured vs not</h3>
     <p>All numbers above are observed in free-base MuJoCo at default conditions
     (friction 0.6). Reduced-friction and push robustness are unmeasured for this policy,
