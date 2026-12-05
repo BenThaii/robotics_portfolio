@@ -22,8 +22,8 @@ evidence for every reported result.
 motion-retargeting section when that old output tree is absent and keeps the
 checked-in web assets.
 
-All numbers on the site were measured from the builds themselves. Each page
-carries an honest-scope note describing what the demos do and do not show.
+All numbers on the site were measured from the builds themselves. Each build
+is labelled Simulation or Real hardware.
 
 ## Running locally
 
