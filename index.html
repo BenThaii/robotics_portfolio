@@ -50,15 +50,15 @@
 <!-- ------------------------------------------------------------ opening -->
 <section class="hero hero--open" id="top">
   <div class="hero__media">
-    <video muted loop playsinline autoplay preload="metadata" poster="assets/poster/hero_ba.jpg">
-      <source src="assets/video/hero_ba.mp4" type="video/mp4">
+    <video muted loop playsinline autoplay preload="metadata" poster="assets/poster/hero_boxgmr30k.jpg">
+      <source src="assets/video/hero_boxgmr30k.mp4" type="video/mp4">
     </video>
   </div>
   <div class="hero__scrim"></div>
   <div class="hero__content">
     <p class="hero__kicker">Ben Thai · Robotics portfolio · 2026</p>
     <h1 class="hero__title">Robots that see, move and act.</h1>
-    <p class="hero__desc">Eight end-to-end builds. Real recorded footage — simulation and hardware, clearly labelled.</p>
+    <p class="hero__desc">Eight end-to-end builds. Real recorded footage — simulation and hardware, clearly labelled. This clip: Unitree G1, simulation.</p>
   </div>
   <a class="hero__cta" href="#p1">View the work
     <svg viewBox="0 0 12 13" fill="none" aria-hidden="true"><path d="M0.75 11.75L11.25 1.25M11.25 1.25H0.75M11.25 1.25V11.75" stroke-width="1.2"/></svg>
@@ -160,8 +160,8 @@
 <section class="hero hero--stage" id="p5">
   <div class="hero__media">
     <video muted loop playsinline preload="none"
-      poster="assets/poster/hero_boxgmr30k.jpg">
-      <source src="assets/video/hero_boxgmr30k.mp4" type="video/mp4">
+      poster="assets/poster/g1_boxgmr30k_sbs.jpg">
+      <source src="assets/video/g1_boxgmr30k_sbs.mp4" type="video/mp4">
     </video>
   </div>
   <div class="hero__scrim"></div>
@@ -171,7 +171,7 @@
     <p class="hero__desc">Learned policies on the retargeted stack — 30k RL tracking on GMR references, and a 50 Hz policy measured over a 500 Hz teacher loop.</p>
     <div class="hero__result">
       <span class="n">0.122 rad</span>
-      <span class="l">box_gmr 30k · ONNX · uniform 10 s windows</span>
+      <span class="l">per-joint RMSE · ONNX boxing policy · 10 s windows over the motion</span>
       <span class="e">Observed</span>
     </div>
   </div>
@@ -220,7 +220,7 @@
     <p class="hero__desc">A generated 1.2 m run-up stitched to a retargeted human jump-turn — one learned policy, standing start, one take.</p>
     <div class="hero__result">
       <span class="n">48/48</span>
-      <span class="l">standing-start trials · three seeds · ONNX-exported</span>
+      <span class="l">standing-start trials · three training runs · ONNX-exported</span>
       <span class="e">Observed</span>
     </div>
   </div>
@@ -230,7 +230,7 @@
 </section>
 
 <!-- ------------------------------------- 08 mobile manipulation + grasping -->
-<section class="hero hero--stage" id="p8">
+<section class="hero hero--stage hero--lift" id="p8">
   <div class="hero__media">
     <video muted loop playsinline preload="none"
       poster="assets/poster/mobile_manipulation_hero.jpg">
@@ -239,9 +239,9 @@
   </div>
   <div class="hero__scrim"></div>
   <div class="hero__content">
-    <p class="hero__kicker">08 / Robotics integration · UR12e + SEER AMR · simulated demo</p>
+    <p class="hero__kicker">08 / Simulation · UR12e + SEER AMR</p>
     <h2 class="hero__title">Mobile manipulation + learned grasping</h2>
-    <p class="hero__desc">A browser-operated task graph drives the base, arm, wrist RGB-D camera and gripper — with learned grasp proposals screened before motion planning.</p>
+    <p class="hero__desc">A browser-operated task graph drives the base, arm, wrist RGB-D camera and gripper, with learned grasps screened before planning. Operated on the physical UR12e + SEER AMR; the demo is simulation.</p>
     <div class="hero__result">
       <span class="n">8/10</span>
       <span class="l">MuJoCo and Isaac Sim acceptance · zero collisions</span>

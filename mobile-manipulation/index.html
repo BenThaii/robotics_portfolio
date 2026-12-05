@@ -40,7 +40,7 @@
   <a href="../motion-retargeting/">Next project →</a>
 </div>
 
-<section class="hero hero--stage">
+<section class="hero hero--stage hero--lift">
   <div class="hero__media">
     <video muted loop playsinline autoplay preload="metadata" poster="../assets/poster/mobile_manipulation_hero.jpg">
       <source src="../assets/video/mobile_manipulation_hero.mp4" type="video/mp4">
@@ -48,7 +48,7 @@
   </div>
   <div class="hero__scrim"></div>
   <div class="hero__content">
-    <p class="hero__kicker">08 / Robotics integration · UR12e + SEER AMR · simulated demo</p>
+    <p class="hero__kicker">08 / Simulation · UR12e + SEER AMR</p>
     <h1 class="hero__title">Mobile manipulation, from the browser to the gripper.</h1>
     <p class="hero__desc">A task graph drives the base, arm, wrist RGB-D camera and gripper.
     Learned grasp proposals are screened for contact and arm clearance before motion planning.</p>
@@ -94,17 +94,15 @@ the simulation harnesses.</p>
 
 <h2 id="demo">The recorded UI-operated pick and place</h2>
 <p class="lead">The full 143.5 s recording shows the MuJoCo cell on the left and the platform UI on
-the right. The operator starts the task from the browser; the pick and place operations both
-return <code>executed: true</code> <span class="ev">Observed</span>.</p>
+the right. The operator starts the task from the browser; pick and place both complete
+<span class="ev">Observed</span>.</p>
 <div class="video-card" id="demo-video">
   <video controls muted playsinline preload="metadata" poster="../assets/poster/mobile_manipulation_demo.jpg">
     <source src="../assets/video/mobile_manipulation_demo.mp4" type="video/mp4">
   </video>
-  <div class="cap"><span>mobile_manipulation_demo.mp4 · 143.5 s · MuJoCo + platform UI · simulation</span>
+  <div class="cap"><span>Full 143.5 s recording · MuJoCo cell + platform UI · simulation</span>
     <span>pick executed · place executed · no audio</span></div>
 </div>
-<p class="lead" style="margin-top:24px">The demo used a mid-run ranking gate to resolve a near-tie.
-A candidate-exhaustion defect found during the run remains documented rather than hidden.</p>
 
 <h2 id="grasping">Learned grasp proposals, screened before motion</h2>
 <p class="lead">GraspGen supplies candidate grasps from the wrist point cloud. The platform adds the
@@ -129,8 +127,7 @@ clearance, deterministic replay and a fitted reranker.</p>
   </table>
 </div>
 <p class="lead" style="margin-top:24px">The broader synthetic study covered 415 eligible attempts.
-Forty-seven passed both friction settings, spanning 15 of 48 views and 10 of 24 objects; two
-views had no eligible candidate. The fitted first choice passed both contact timesteps at 17
+Forty-seven passed both friction settings, across 15 of 48 views and 10 of 24 objects. The fitted first choice passed both contact timesteps at 17
 views versus 8 for the frozen wrist order, while the full shortlist found a pass in 29 views.</p>
 
 <h2 id="evidence">What the numbers establish</h2>
