@@ -343,6 +343,9 @@ footer .fine{margin-top:22px;font-size:11px;font-family:var(--mono);
   .nav{height:74px}
   .nav__links{display:none}
   .nav__toggle{display:flex}
+  /* The bar holds the mark and the page name. The two text links stay in the
+     menu: with them, long page names ran under the menu button. */
+  .nav__back{display:none}
   .nav__left{gap:16px}
   .nav__sep{display:none}
   .nav__brand{font-size:12px}
@@ -378,4 +381,7 @@ footer .fine{margin-top:22px;font-size:11px;font-family:var(--mono);
   .cell video,#herovideo,.reel.sbs video,.card video.sbs{aspect-ratio:16/9}
   .hero--contain .hero__media video{object-fit:cover}
   .hero--stage .hero__media{bottom:48%}
+  /* a stage clip whose lower edge is busy: lift it, so the kicker falls on
+     black instead of on the footage */
+  .hero--lift .hero__media{bottom:60%}
 }
