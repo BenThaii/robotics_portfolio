@@ -126,30 +126,23 @@ The spur at lower right was mapped by a targeted corridor drive.</p>
 </div>
 
 <h2 id="sfm">Structure from motion — what depth actually buys you</h2>
-<p class="lead">A simulated mapping drive (p08, 376 keyframes) answers a harder question:
-<strong>how much of the map do the images recover on their own?</strong> Bundle adjustment fed
-image matches alone — depth used only to <em>initialize</em> the points — converges happily to
-0.35 px while the map silently warps: <strong>shape error 0.25 m, scale 0.78, loop gap 5.1 cm</strong>.
-Anchoring every observation with a <strong>log-depth term</strong> moves the depth signal into the
-cost itself, and the same problem locks to <strong>0.4 mm at scale 1.0000</strong> (loop gap back
-to 3.2 mm). One ablation, two cost functions — the video shows both, aligned into the reference
-frame, with the numbers on screen.</p>
+<p class="lead">A simulated mapping drive (376 keyframes) asks how much of the map the images
+recover alone. Image-only bundle adjustment: 0.35 px reprojection, but shape error 0.25 m,
+scale 0.78, loop gap 5.1 cm. Depth-anchored: shape error 0.4 mm at scale 1.0000, loop gap
+3.2 mm. Same drive, two cost functions.</p>
 <div class="video-card">
   <video controls preload="none" poster="../assets/poster/p08_sfm_ba.jpg">
     <source src="../assets/video/p08_sfm_ba_before_after.mp4" type="video/mp4">
   </video>
-  <div class="cap"><span>p08_sfm_ba_before_after.mp4 · 33 s · red = image-only BA · green = depth-anchored BA · 0.25 m → 0.4 mm shape error</span>
-    <span><span class="ev">SIM</span> p08 Gazebo drive · <a href="../assets/video/p08_sfm_ba_before_after.mp4" download>video ↓</a></span></div>
+  <div class="cap"><span>Simulation · 33 s · red = image-only BA · green = depth-anchored BA · 0.25 m → 0.4 mm shape error</span>
+    <span><span class="ev">SIM</span> Gazebo drive · <a href="../assets/video/p08_sfm_ba_before_after.mp4" download>video ↓</a></span></div>
 </div>
 
 <h2 id="ba">Depth-anchored BA — on the robot itself</h2>
-<p class="lead">The simulation above made the case; <strong>the robot
-answers it on hardware</strong> — two real drives through the same pipeline. Median
-claimed-vs-measured gap <strong>0.71 m vs 0.024 m</strong> and <strong>99.7% of measured
-depth kept vs 21.0%</strong> under free BA, at a +0.04 px reprojection cost. The full
-result — the 88 s explainer video, the annotated procedure drive, the trajectory map
-and the 4-mode ablation — has its own page:
-<a href="../depth-anchor/"><strong>Depth-anchored BA →</strong></a></p>
+<p class="lead">The simulation above made the case; the robot answers it on hardware — two
+real drives through the same pipeline. Median claimed-vs-measured gap 0.71 m vs 0.024 m, and
+99.7% of measured depth kept vs 21.0% under free BA, at a +0.04 px reprojection cost. The
+full result: <a href="../depth-anchor/"><strong>Depth-anchored BA →</strong></a></p>
 
 <div class="pager">
   <a href="../motion-physics/"><small>← Previous project</small>Motion + physics</a>
@@ -162,7 +155,7 @@ and the 4-mode ablation — has its own page:
     <div><a href="../">← All projects</a> · <a href="https://github.com/BenThaii/mobile-robot-rgbd-slam">GitHub Code ↗</a> · <a href="../robot-arm/">Next: robot arm →</a></div>
   </div>
   <p class="fine">RTAB-Map 0.21.1 · ROS 2 Foxy · Jetson Xavier NX · RealSense D435 (RGB-D,
-  colour-aligned) · RPLiDAR A3 · Nav2 · Gazebo sim drive for the SfM ablation (p08) ·
+  colour-aligned) · RPLiDAR A3 · Nav2 · Gazebo sim drive for the SfM ablation ·
   custom depth-anchored bundle adjustment</p>
 </footer>
 

@@ -48,11 +48,11 @@
   <div class="hero__content">
     <p class="hero__kicker">05 / Simulation · MuJoCo + PyTorch</p>
     <h1 class="hero__title">A learned policy that tracks like the controller.</h1>
-    <p class="hero__desc">Footage: the box_gmr 30k RL policy — it plants its feet
+    <p class="hero__desc">Footage: the boxing policy (30k) — it plants its feet
     more cleanly than the reference it tracks.</p>
     <div class="hero__result">
       <span class="n">0.122 rad</span>
-      <span class="l">box_gmr 30k · ONNX · uniform 10 s windows</span>
+      <span class="l">per-joint RMSE · ONNX boxing policy · 10 s windows over the motion</span>
       <span class="e">Observed</span>
     </div>
   </div>
@@ -88,7 +88,7 @@
   <video autoplay muted playsinline loop controls preload="metadata" poster="../assets/poster/track_il_box.jpg">
     <source src="../assets/video/track_il_box.mp4" type="video/mp4">
   </video>
-  <div class="cap"><span>track_il_box.mp4 · 46.6 s · 30 fps · reference | teacher | policy · simulation</span>
+  <div class="cap"><span>Reference | teacher | policy · 46.6 s · simulation</span>
     <span>0.243 vs 0.245 rad · 1399/1399 frames</span></div>
 </div>
 
@@ -156,7 +156,7 @@ Reference left, policy right <span class="ev">Observed</span>.</p>
       <video controls muted playsinline loop preload="metadata" poster="../assets/poster/g1_boxgmr30k_sbs.jpg">
         <source src="../assets/video/g1_boxgmr30k_sbs.mp4" type="video/mp4">
       </video>
-      <div class="cap"><span>g1_boxgmr30k_sbs.mp4 · 10 s · 50 fps · reference | policy · simulation</span><span>32/32 spawns · 16/16 windows</span></div>
+      <div class="cap"><span>Reference | policy · 10 s · simulation</span><span>32/32 spawns · 16/16 windows</span></div>
     </div>
   </div>
   <div>
@@ -165,7 +165,7 @@ Reference left, policy right <span class="ev">Observed</span>.</p>
       <video controls muted playsinline loop preload="metadata" poster="../assets/poster/g1_walkgmr30k_onnx_sbs.jpg">
         <source src="../assets/video/g1_walkgmr30k_onnx_sbs.mp4" type="video/mp4">
       </video>
-      <div class="cap"><span>g1_walkgmr30k_onnx_sbs.mp4 · 10 s · 50 fps · reference | ONNX policy · simulation</span><span>12/16 spawns · 16/16 windows</span></div>
+      <div class="cap"><span>Reference | ONNX policy · 10 s · simulation</span><span>12/16 spawns · 16/16 windows</span></div>
     </div>
   </div>
 </div>
@@ -175,10 +175,10 @@ Reference left, policy right <span class="ev">Observed</span>.</p>
   <table>
     <thead><tr><th>policy · GMR reference</th><th>randomized spawns</th><th>uniform 10 s windows</th><th>per-joint RMSE · uniform</th></tr></thead>
     <tbody>
-      <tr><td>box_gmr 30k · torch</td><td>32/32 survived</td><td>16/16</td><td>—</td></tr>
-      <tr><td>box_gmr 30k · ONNX</td><td>32/32 survived</td><td>16/16</td><td>0.122 rad</td></tr>
-      <tr><td>walk_gmr 30k · torch</td><td>15/16 survived</td><td>16/16</td><td>—</td></tr>
-      <tr><td>walk_gmr 30k · ONNX (video above)</td><td>12/16 survived</td><td>16/16</td><td>0.115 rad</td></tr>
+      <tr><td>boxing · 30k · torch</td><td>32/32 survived</td><td>16/16</td><td>—</td></tr>
+      <tr><td>boxing · 30k · ONNX</td><td>32/32 survived</td><td>16/16</td><td>0.122 rad</td></tr>
+      <tr><td>walking · 30k · torch</td><td>15/16 survived</td><td>16/16</td><td>—</td></tr>
+      <tr><td>walking · 30k · ONNX (video above)</td><td>12/16 survived</td><td>16/16</td><td>0.115 rad</td></tr>
     </tbody>
     <tfoot><tr><td colspan="4">No domain randomization · 10 s windows across each motion · ONNX graph parity vs torch: 1.1–1.4e-5</td></tr></tfoot>
   </table>

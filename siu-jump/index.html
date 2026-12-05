@@ -55,7 +55,7 @@
     celebration, both tracked by one learned policy.</p>
     <div class="hero__result">
       <span class="n">48/48</span>
-      <span class="l">standing-start trials · seeds 71/72/73 · full sequence</span>
+      <span class="l">standing-start trials · three training runs · full sequence</span>
       <span class="e">Observed</span>
     </div>
   </div>
@@ -67,7 +67,7 @@
 <div class="wrap">
 
 <div class="legend">
-  <span class="badge">48/48 trials · <b>3 seeds</b> incl. held-out 73 <span class="ev">Observed</span></span>
+  <span class="badge">48/48 trials · <b>3 training runs</b>, one held out <span class="ev">Observed</span></span>
   <span class="badge">approach <b>1.25 m</b> vs 1.21 m reference <span class="ev">Observed</span></span>
   <span class="badge">flight <b>0.22 s</b> · air yaw <b>69°</b> <span class="ev">Observed</span></span>
   <span class="badge">ONNX parity <b>2.1e-6</b> vs torch <span class="ev">Observed</span></span>
@@ -84,7 +84,7 @@ land and hold. Right: the learned policy from a standing start. Same clock, same
       <video controls muted playsinline loop preload="metadata" poster="../assets/poster/siu_reference.jpg">
         <source src="../assets/video/siu_reference.mp4" type="video/mp4">
       </video>
-      <div class="cap"><span>siu_reference.mp4 · 5.8 s · pose preview · simulation</span>
+      <div class="cap"><span>Reference motion · 5.8 s · pose preview · simulation</span>
         <span>290 frames · 179.1° target turn</span></div>
     </div>
   </div>
@@ -94,16 +94,16 @@ land and hold. Right: the learned policy from a standing start. Same clock, same
       <video controls muted playsinline loop preload="metadata" poster="../assets/poster/siu_policy.jpg">
         <source src="../assets/video/siu_policy.mp4" type="video/mp4">
       </video>
-      <div class="cap"><span>siu_policy.mp4 · 5.8 s · best of 16 trials, seed 73 · simulation</span>
-        <span>16/16 trials passed on this seed</span></div>
+      <div class="cap"><span>Policy rollout · 5.8 s · best of 16 trials · simulation</span>
+        <span>16/16 trials passed on the same training run</span></div>
     </div>
   </div>
 </div>
 
-<p class="lead" style="margin-top:24px">Measured on the shipped checkpoint across all 48 trials
+<p class="lead" style="margin-top:24px">Measured on the shipped policy across all 48 trials
 <span class="ev">Observed</span>: approach 1.25 m at 1.40 m/s peak (reference 1.21 m, 1.37 m/s),
 crouch to 0.343 m root height, flight 0.22 s with 69° of the turn airborne, total yaw 177–183°,
-finish tilt 4.1°, hold drift 6 mm over the final 0.30 s. No non-foot floor contact in any trial.</p>
+finish tilt 4.1°, hold drift 6 mm in the last 0.30 s. No non-foot floor contact in any trial.</p>
 
 <h2 id="generation">Trajectory generation: three stitched pieces</h2>
 <p class="lead">The robot had no motion capture of a running approach into a jump — the reference
@@ -135,12 +135,12 @@ reported with its number.</p>
     <thead><tr><th>stage · checkpoint</th><th>new iterations</th><th>combined-motion result</th><th>verdict</th></tr></thead>
     <tbody>
       <tr><td>standing-SIU policy, unadapted</td><td>0</td><td>falls at frame 69 · approach 0.50 m · tilt 67°</td><td>rejected</td></tr>
-      <tr><td>model_800</td><td>+50</td><td>1–2 of 16 · finishes upright but under-runs (0.69 m &lt; 0.75 m gate)</td><td>rejected</td></tr>
-      <tr><td>model_1200</td><td>+450</td><td>16/16 · approach saturates</td><td>kept</td></tr>
-      <tr><td>model_1400</td><td>+650</td><td>16/16</td><td>kept</td></tr>
-      <tr><td>model_1648 · shipped</td><td>+900</td><td>16/16 on all three seeds · best finish tilt (4.1°) and joint RMSE</td><td>shipped</td></tr>
+      <tr><td>checkpoint 1</td><td>+50</td><td>1–2 of 16 · finishes upright but under-runs (0.69 m &lt; 0.75 m gate)</td><td>rejected</td></tr>
+      <tr><td>checkpoint 2</td><td>+450</td><td>16/16 · approach saturates</td><td>kept</td></tr>
+      <tr><td>checkpoint 3</td><td>+650</td><td>16/16</td><td>kept</td></tr>
+      <tr><td>checkpoint 4 · shipped</td><td>+900</td><td>16/16 on all three training runs · best finish tilt (4.1°) and joint RMSE</td><td>shipped</td></tr>
     </tbody>
-    <tfoot><tr><td colspan="4">16 standing-start trials per seed · seeds 71/72 for selection, 73 held out · joint RMSE ~0.12–0.13 rad · simulation only</td></tr></tfoot>
+    <tfoot><tr><td colspan="4">16 standing-start trials per training run · runs 71 and 72 for selection, 73 held out · joint RMSE ~0.12–0.13 rad · simulation only</td></tr></tfoot>
   </table>
 </div>
 
@@ -153,7 +153,7 @@ why the pass gate is the approach distance, not survival.</p>
   <div class="card"><div class="n">05</div><h3>ONNX</h3>
     <p>340 KB graph exported from the shipped checkpoint. Runtime parity against PyTorch:
     max action difference 2.1e-6 across a full 16-trial evaluation, which itself passes
-    16/16 on seed 72 through the same phase gates.</p></div>
+    16/16 on training run 72 through the same phase gates.</p></div>
   <div class="card"><div class="n">06</div><h3>What is measured vs not</h3>
     <p>All numbers above are observed in free-base MuJoCo at default conditions
     (friction 0.6). Reduced-friction and push robustness are unmeasured for this policy,

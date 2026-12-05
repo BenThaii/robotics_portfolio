@@ -71,18 +71,15 @@
 </div>
 
 <h2 id="result" class="first">Depth-anchored BA — on the robot itself</h2>
-<p class="lead">The simulation twin (<a href="../mobile-robot/#sfm">p08 drive</a>) made the case;
-<strong>the robot answers it on hardware</strong>. Result first, from the 18,304-observation
-ablation drive: <strong>the robot's own photos with every depth claim marked, all observations
-as measured-vs-claimed depth, and the measured room rebuilt in 3-D with real colours</strong> —
-free BA's claims streak metres off the measurement, depth-anchored BA's sit on it.
-<strong>Median claimed-vs-measured gap 0.71 m vs 0.024 m; 99.7% of measured depth kept
-vs 21.0%</strong>.</p>
+<p class="lead">The robot answers the <a href="../mobile-robot/#sfm">simulation twin</a> on
+hardware. From the 18,304-observation drive: the robot's own photos with every depth claim
+marked, and the measured room rebuilt in 3-D with real colours. Free BA vs depth-anchored:
+median claimed-vs-measured gap 0.71 m vs 0.024 m, measured depth kept 21.0% vs 99.7%.</p>
 <div class="video-card">
   <video controls preload="none" poster="../assets/poster/hw_ba_explained_v3.jpg">
     <source src="../assets/video/hw_ba_explained_v3.mp4" type="video/mp4">
   </video>
-  <div class="cap"><span>hw_ba_explained_v3.mp4 · 88 s · the robot's photos → depth scatter → measured room in 3-D</span>
+  <div class="cap"><span>Real hardware · result · 88 s · the robot's photos → depth scatter → measured room in 3-D</span>
     <span><span class="ev">Observed</span> real drive · <a href="../assets/video/hw_ba_explained_v3.mp4" download>video ↓</a></span></div>
 </div>
 <div class="statgrid">
@@ -95,20 +92,15 @@ vs 21.0%</strong>.</p>
 </div>
 
 <h2 id="procedure">The procedure — an annotated hardware drive</h2>
-<p class="lead">The procedure behind those claims: <strong>an annotated hardware drive —
-two laps so every wall gets re-observed — while RTAB-Map builds the map live</strong>
-(401 keyframes, 70 loop closures). That drive's bag feeds a depth-anchored bundle
-adjustment: <strong>27,755 observations, reprojection 0.326 → 0.219 px, 99.9% of
-measured depth kept, trajectory within 3.1 cm RMS of the SLAM reference</strong> — the
-numbers above. The result video's 18,304-observation run and the 4-mode ablation below
-come from a second drive through the same pipeline. On screen: the D435 feed with depth
-inset, the growing grid with trail and field-of-view wedge, a live event feed
-(loop-closure bursts, turn completions, revisits) and BA result tiles.</p>
+<p class="lead">An annotated hardware drive — two laps so every wall gets re-observed —
+while RTAB-Map builds the map live (401 keyframes, 70 loop closures). That drive feeds the
+depth-anchored bundle adjustment behind the three figures above. On screen: the D435 depth
+feed, the growing grid, a live event feed and BA result tiles.</p>
 <div class="video-card">
   <video controls preload="none" poster="../assets/poster/hw_depth_anchor.jpg">
     <source src="../assets/video/hw_depth_anchor.mp4" type="video/mp4">
   </video>
-  <div class="cap"><span>hw_depth_anchor.mp4 · 101 s · the procedure: D435 feed → live grid → event feed → BA tiles</span>
+  <div class="cap"><span>Real hardware · the drive · 101 s · D435 feed → live grid → event feed → BA tiles</span>
     <span><span class="ev">Observed</span> real drive · <a href="../assets/video/hw_depth_anchor.mp4" download>video ↓</a></span></div>
 </div>
 <figure class="map">
