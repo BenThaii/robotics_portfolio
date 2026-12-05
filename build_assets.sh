@@ -322,5 +322,26 @@ hero "$A/video/reel.mp4" hero_retarget 4 40 6
 # UR5e capstone: skip the 4 s title card, keep the sense-plan-grasp-place run.
 hero "$A/video/ur5e_pick_place.mp4" hero_arm 4 60 20
 
+# --- Width cap: nothing wider than 1600 px ------------------------------------
+# Downscales what is wider and leaves the rest alone, so it runs every time.
+# It covers the reel (copied from its source above) and the hand-made heroes
+# that have no recipe here: hero_boxgmr30k, hero_ba, hero_anchor.
+# 2026-12-05: reel, hero_retarget and hero_boxgmr30k were 1920 px.
+for f in "$A"/video/*.mp4; do
+  w="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$f" || true)"
+  [ -n "$w" ] && [ "$w" -gt 1600 ] || continue
+  ffmpeg -y -v error -nostdin -i "$f" -vf "scale=1600:-2" -c:v libx264 -preset medium \
+    -crf 24 -an -movflags +faststart "${f%.mp4}.tmp.mp4"
+  mv -f "${f%.mp4}.tmp.mp4" "$f"
+  echo "capped to 1600 px: video/$(basename "$f") (was $w)"
+done
+for f in "$A"/poster/*.jpg; do
+  w="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$f" || true)"
+  [ -n "$w" ] && [ "$w" -gt 1600 ] || continue
+  ffmpeg -y -v error -nostdin -i "$f" -vf "scale=1600:-2" -q:v 3 "${f%.jpg}.tmp.jpg"
+  mv -f "${f%.jpg}.tmp.jpg" "$f"
+  echo "capped to 1600 px: poster/$(basename "$f") (was $w)"
+done
+
 echo "--- totals ---"
 du -sh "$A/video" "$A/poster" "$A/plots"
