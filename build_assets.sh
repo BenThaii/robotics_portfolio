@@ -93,7 +93,6 @@ drawtext=fontfile=$FONT:text='$rt':fontsize=26:fontcolor=white:box=1:boxcolor=0x
 # track_box      : 20 s cut (t=13-33 s, deepest squat), left = Stage 1 IK ref
 # track_box_gmr  : same clip + window, left = Stage 2 GMR ref instead
 # track_walk     : 15 s walking incl. real footsteps (450/688 frames)
-# track_terminal : real terminal capture of the live fresh-BVH retargeting
 # bball_gmr      : the fresh CMU 13_29 basketball clip retargeted by the live run,
 #                  rendered human | G1
 while read -r in base ss; do
@@ -115,7 +114,6 @@ box_full_sbs.mp4        track_box_full 0.45
 box_20s_sbs.mp4         track_box      0.55
 box_gmr_20s_sbs.mp4     track_box_gmr  0.55
 walk_15s_sbs.mp4        track_walk     0.50
-terminal_live.mp4       track_terminal 0.62
 basketball_live_gmr.mp4 bball_gmr      0.30
 PHYSICS
 
